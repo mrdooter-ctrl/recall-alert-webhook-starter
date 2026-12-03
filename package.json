@@ -1,0 +1,9 @@
+{
+  "name": "recall-alert-webhook-starter",
+  "version": "1.0.0",
+  "description": "Post new US product recalls (FDA, USDA, CPSC) to Slack or Discord on a schedule.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node alert.mjs", "test": "node test.mjs" },
+  "license": "MIT"
+}
