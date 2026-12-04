@@ -7,11 +7,17 @@ jobs:
   alert:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
-      - run: node alert.mjs
+          node-version: 24
+      - name: Run recall alert
+        run: |
+          if [ -z "$APIFY_TOKEN" ]; then
+            echo "::notice::APIFY_TOKEN secret not configured; skipping recall alert run."
+            exit 0
+          fi
+          node alert.mjs
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
